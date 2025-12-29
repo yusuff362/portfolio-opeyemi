@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+:root{
+    --speed: 22s;               /* adjust animation duration (lower = faster) */
+    --opacity: 0.06;           /* background text opacity */
+    --font-size: 9vw;         /* big background text size (responsive) */
+    --text: "my name is Olayinka — "; /* change this to your phrase */
+  }
+
+  
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:#0c0f13;
+    color:#fff;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  
+  .bg-ticker{
+    position:fixed;
+    inset:0;                  
+    z-index:0;                
+    display:flex;
+    align-items:center;       
+    pointer-events:none;     
+    mix-blend-mode:normal;
+    overflow:hidden;
+  }
+
+
+  .ticker-track{
+    white-space:nowrap;
+    will-change:transform;
+    display:inline-block;
+    opacity:var(--opacity);
+    filter: blur(.2px) contrast(.95);
+    transform:translate3d(0,0,0);
+    animation: scroll var(--speed) linear infinite;
+    font-weight:700;
+    font-size:var(--font-size);
+    text-transform:lowercase;
+    letter-spacing:0.08em;
+    color:#ffffff;           
+    padding-left:2vw;         
+  }
+
+ 
+  .ticker-item{
+    display:inline-block;
+    padding-right:6vw;       
+  }
+
+
+  .content{
+    position:relative;
+    z-index:1;
+    padding:48px;
+    max-width:900px;
+    margin:0 auto;
+  }
+
+  /* animation - shift left by 50% of the track (works with duplicated content) */
+  @keyframes scroll{
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* small responsiveness tweaks */
+  @media (min-width:1200px){
+    :root{ --font-size:7vw; }
+  }
+  @media (max-width:480px){
+    :root{ --font-size:14vw; --speed:18s; }
+    .ticker-track{ filter: blur(.5px); }
+  }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+    <div class="header-container">
+
+        <!-- Left: Name + Role -->
+        <div class="header-left">
+            <h2 class="header-name">Abdulbasit</h2>
+            <p class="header-role">Web Developer & Web Designer</p>
+        </div>
+
+        <!-- Center: Navigation -->
+        <nav class="navbar">
+            <ul class="nav-links">
+              <li><a href="index.html">Home</a></li>
+                <li><a href="index2.html">About</a></li>
+                <li><a href="index3.html">Skills</a></li>
+                <li><a href="index4.html">Projects</a></li>
+                <li><a href="index5.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Right: Resume Button -->
+        <a href="resume.pdf" class="resume-btn">Resume</a>
+
+
+         <img   id="men" src="menu.png" onclick="bal()" >
+        <img  id="dele" src="delete.png" onclick="cso()">
+
+    </div>
+
+
+    </header>
+    <div  class="menu-div"  id="menu">
+        <ul>
+                  <li><a href="index.html">Home</a></li>
+                <li><a href="index2.html">About</a></li>
+                <li><a href="index3.html">Skills</a></li>
+                <li><a href="index4.html">Projects</a></li>
+                <li><a href="index5.html">Contact</a></li>
+        </ul>
+    </div>
+
+ <div class="bg-ticker" aria-hidden="true">
+    <!-- Put two identical sequences, so shifting -50% creates a seamless infinite loop -->
+    <div class="ticker-track">
+      <span class="ticker-item">  <!-- fallback -->
+      <!-- real repeated content: repeat the same <span> many times for long track -->
+      <span class="ticker-item"> YUSUFF </span>
+      <span class="ticker-item">ABDULBASIT </span>
+      <span class="ticker-item">OLAYINKA </span>
+      <span class="ticker-item">WEB </span>
+      <span class="ticker-item">DEVELOPER</span>
+
+      <!-- duplicate sequence for seamless looping -->
+      <span class="ticker-item">AM </span>
+      <span class="ticker-item">EXCITED </span>
+      <span class="ticker-item">TO CREATE AMAZING WEBSITES FOR YOU </span>
+      <span class="ticker-item"> </span>
+      <span class="ticker-item"></span>
+    </div> 
+  </div>
+   <!-- section 9 -->
+   <section id="contact" class="contact-section">
+    <h2>GET IN  <span>TOUCH</span></h2>
+<p>Have a project idea or collaboration in mind? Let's connect, I'd love to hear from you.</p>
+    <div class="contact-box">
+        <form id="contactForm">
+
+            <div class="row">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="row">
+                <input type="text" id="subject" placeholder="Your Subject" required>
+                <input type="text" id="phone" placeholder="Email Subject">
+            </div>
+
+            <textarea id="message" placeholder="Your Message..." required></textarea>
+
+            <button type="submit" class="btn">Send Message</button>
+
+        </form>
+
+
+ <main class="customer">
+        <h3>DON'T BE SHY!</h3> <br><br>
+
+        <P>Get your dream  website today! i'll help you create
+            a customised website that aligns with your vision 
+            and meets your online goals.Contact me now to 
+            take the first step towards online success.
+        </P>
+
+        <div class="mail">
+            <img src="mail.png" alt="">
+            <main>
+            <h6>MAIL ME</h6>
+            <h4>yusuffbashit67@gmail.com</h4>
+            </main>
+        </div>
+        <div class="wind">
+            <img src="contact.png" alt="">
+            <main>
+                <h6>CALL ME</h6>
+                <h4>07055926281</h4>
+            </main>
+        </div>
+    </main>
+
+    </div>
+</section>
+
+
+  <footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-left">
+            <h2 class="footer-logo">    Abdulbasit</h2>
+            <p class="footer-tag">Showcasing My Work</p>
+        </div>
+
+        <ul class="footer-menu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href=" projects.html">Projects</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="footer-social">
+            <a href="#"><img src="icons8_instagram_logo_26px_1.png" alt="fb"></a>
+            <a href="#"><img src="icons8_tiktok_50px.png" alt="tw"></a>
+            <a href="#"><img src="icons8_github_30px_1.png" alt="gh"></a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Abdulbasit• All rights reserved
+    </div>
+</footer>
+
+
+
+</body>
+<script src="script.js"></script>
+</html>

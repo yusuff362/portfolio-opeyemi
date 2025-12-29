@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+:root{
+    --speed: 22s;               /* adjust animation duration (lower = faster) */
+    --opacity: 0.06;           /* background text opacity */
+    --font-size: 9vw;         /* big background text size (responsive) */
+    --text: "my name is Olayinka — "; /* change this to your phrase */
+  }
+
+  /* page layout for demo */
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:#0c0f13;
+    color:#fff;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* Background ticker wrapper (fills the page) */
+  .bg-ticker{
+    position:fixed;
+    inset:0;                  /* top:0;right:0;bottom:0;left:0 */
+    z-index:0;                /* behind normal content (content should be z-index:1 or auto) */
+    display:flex;
+    align-items:center;       /* vertical placement of ticker; change to top/ bottom if needed */
+    pointer-events:none;      /* allow clicks through the ticker */
+    mix-blend-mode:normal;
+    overflow:hidden;
+  }
+
+  /* the moving track */
+  .ticker-track{
+    white-space:nowrap;
+    will-change:transform;
+    display:inline-block;
+    opacity:var(--opacity);
+    filter: blur(.2px) contrast(.95);
+    transform:translate3d(0,0,0);
+    animation: scroll var(--speed) linear infinite;
+    font-weight:700;
+    font-size:var(--font-size);
+    text-transform:lowercase;
+    letter-spacing:0.08em;
+    color:#ffffff;            /* background text color */
+    padding-left:2vw;         /* small left gap */
+  }
+
+  /* we duplicate the content in HTML (two copies) to make seamless loop */
+  .ticker-item{
+    display:inline-block;
+    padding-right:6vw;        /* gap between repeats */
+  }
+
+  /* bring page content above the ticker */
+  .content{
+    position:relative;
+    z-index:1;
+    padding:48px;
+    max-width:900px;
+    margin:0 auto;
+  }
+
+  /* animation - shift left by 50% of the track (works with duplicated content) */
+  @keyframes scroll{
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* small responsiveness tweaks */
+  @media (min-width:1200px){
+    :root{ --font-size:7vw; }
+  }
+  @media (max-width:480px){
+    :root{ --font-size:14vw; --speed:18s; }
+    .ticker-track{ filter: blur(.5px); }
+  }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+    <div class="header-container">
+
+        <!-- Left: Name + Role -->
+        <div class="header-left">
+            <h2 class="header-name">Abdulbasit</h2>
+            <p class="header-role">Web Developer & Web Designer</p>
+        </div>
+
+    
+        <nav class="navbar">
+            <ul class="nav-links">
+                 <li><a href="index.html">Home</a></li>
+                <li><a href="index2.html">About</a></li>
+                <li><a href="index3.html">Skills</a></li>
+                <li><a href="index4.html">Projects</a></li>
+                <li><a href="index5.html">Contact</a></li>
+            </ul>
+        </nav>
+
+    
+        <a href="resume.pdf" class="resume-btn">Resume</a>
+        
+
+
+         <img   id="men" src="menu.png" onclick="bal()" >
+        <img  id="dele" src="delete.png" onclick="cso()">
+
+    </div>
+
+
+    </header>
+    <div  class="menu-div"  id="menu">
+        <ul>
+                  <li><a href="index.html">Home</a></li>
+                <li><a href="index2.html">About</a></li>
+                <li><a href="index3.html">Skills</a></li>
+                <li><a href="index4.html">Projects</a></li>
+                <li><a href="index5.html">Contact</a></li>
+        </ul>
+    </div>
+
+ <div class="bg-ticker" aria-hidden="true">
+    <!-- Put two identical sequences, so shifting -50% creates a seamless infinite loop -->
+    <div class="ticker-track">
+      <span class="ticker-item">  <!-- fallback -->
+      <!-- real repeated content: repeat the same <span> many times for long track -->
+      <span class="ticker-item"> YUSUFF </span>
+      <span class="ticker-item">ABDULBASIT </span>
+      <span class="ticker-item">OLAYINKA </span>
+      <span class="ticker-item">WEB </span>
+      <span class="ticker-item">DEVELOPER</span>
+
+      <!-- duplicate sequence for seamless looping -->
+      <span class="ticker-item">AM </span>
+      <span class="ticker-item">EXCITED </span>
+      <span class="ticker-item">TO CREATE AMAZING WEBSITES FOR YOU </span>
+      <span class="ticker-item"> </span>
+      <span class="ticker-item"></span>
+    </div> 
+  </div>
+
+
+  <!-- section 4 -->
+
+<section class="skills-section" id="skills">
+    <h2>MY <span>SKILLS</span></h2>
+    <p class="subtitle">Technologies and tools I use to create amazing projects</p>
+<div class="showBars">
+    <div class="skills-container">
+
+        <!-- Frontend -->
+        <div class="skill-card">
+            <h3><i data-feather="code"></i> Frontend Development</h3>
+
+            <p>HTML5</p>
+            <div class="fill" style="width:95%;"></div>
+
+            <p>CSS3</p>
+            <div class="fill" style="width:90%;"></div>
+
+            <p>JavaScript</p>
+            <div class="fill" style="width:70%;"></div>
+        </div>
+
+        <!-- UI/UX -->
+        <div class="skill-card">
+            <h3><i data-feather="pen-tool"></i> Web Design</h3>
+
+            <p>Mock up</p>
+            <div class="fill"  style="width: 90%;"></div>
+
+            <p>Figma</p>
+            <div class="fill"  style="width: 80%;"></div>
+
+            <p>Abode XD</p>
+            <div class="fill" style="width:90%;"></div>
+        </div>
+
+        <!-- Backend -->
+        <div class="skill-card">
+            <h3><i data-feather="server"></i> Backend & Tools</h3>
+
+            <p>Angular Js</p>
+            <div class="fill"  style="width: 80%;"></div>
+            <p>React Js</p>
+            <div class="fill" style="width:60%;"></div>
+
+            <p>Git & GitHub</p>
+            <div class="fill" style="width:80%;"></div></div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+<!-- for the list -->
+ <main  id="icon" class="icon">
+    <div>
+        <img src="icons8_html_5_50px.png" alt="">
+        <h4>HTML5</h4>
+    </div>
+    <div>
+        <img src="icons8_css3_30px.png" alt="">
+        <h4>CSS3</h4>
+    </div>
+    <div>
+        <img src="icons8_javascript_logo_50px.png" alt="">
+        <h4>Javascript</h4>
+    </div>
+    <div>
+        <img src="icons8_github_50px.png" alt="">
+        <h4>Github</h4>
+    </div>
+    <div>
+        <img src="icons8_react_native_50px.png" alt="">
+        <h4>React Js</h4>
+    </div>
+    <div>
+        <img src="Angluar.png" alt="">
+        <h4>Angluar Js</h4>
+    </div>
+ </main>
+ </section>
+
+
+
+ <footer id="foot" class="footer">
+    <div class="footer-container">
+
+        <div class="footer-left">
+            <h2 class="footer-logo">    Abdulbasit</h2>
+            <p class="footer-tag">Showcasing My Work</p>
+        </div>
+
+        <ul class="footer-menu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="footer-social">
+            <a href="#"><img src="icons8_instagram_logo_26px_1.png" alt="fb"></a>
+            <a href="#"><img src="icons8_tiktok_50px.png" alt="tw"></a>
+            <a href="#"><img src="icons8_github_30px_1.png" alt="gh"></a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Abdulbasit• All rights reserved
+    </div>
+</footer>
+
+
+
+</body>
+<script src="script.js"></script>
+</html>
